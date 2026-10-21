@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BF3DCALCULATOR</title>
+<meta name="description" content="Custo, preço, estoque e vendas para impressão 3D.">
+<meta name="theme-color" content="#3347d1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><rect x="7" y="3" width="14" height="4" rx="1.5"/><rect x="4" y="9" width="20" height="4" rx="1.5"/><rect x="2" y="15" width="24" height="4" rx="1.5"/><rect x="2" y="21" width="24" height="4" rx="1.5"/></svg>
+      <div><b>BF3D</b><span>CALCULATOR</span></div>
+    </div>
+    <div class="chip" id="chip"><i></i><span>Carregando</span></div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Seções" hidden></nav>
+  <main id="view"><div class="empty"><p>Carregando…</p></div></main>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="photoIn" accept="image/*" multiple hidden>
+<noscript><p style="padding:16px">Este aplicativo precisa de JavaScript.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
